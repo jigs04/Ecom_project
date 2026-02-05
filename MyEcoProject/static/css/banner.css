@@ -1,0 +1,82 @@
+/* Sketchy Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
+
+.brand-slider-container {
+    background: #000;
+    padding: 22px 0;
+    overflow: hidden;
+    /* border-top: 2px dashed #333; */
+    /* Dashed line se sketchy feel aayegi */
+    /* border-bottom: 2px dashed #333; */
+
+    border-top: 2px solid #ff5722;
+    /* Solid Orange Top Line */
+    border-bottom: 2px solid #ff5722;
+    /* Solid Orange Bottom Line */
+}
+
+.brand-track {
+    display: flex;
+    width: max-content;
+    animation: continuousScroll 25s linear infinite;
+}
+
+.brand-item {
+    padding: 0 70px;
+}
+
+/* ⬇️ SKETCH DULL STATE ⬇️ */
+.brand-link {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 3rem;
+    color: #444;
+    /* Dull Chalky Grey */
+    text-decoration: none;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    filter: blur(0.5px);
+    /* Halka sa blur taaki fika dikhe */
+}
+
+/* ⬇️ SKETCH HOVER: Orange Scribble Highlight ⬇️ */
+.brand-link:hover {
+    color: #ff5722;
+    /* Bright Orange */
+    filter: blur(0);
+    transform: rotate(-3deg) scale(1.2);
+    /* Sketchy cheezein seedhi nahi hoti, isliye thoda rotate */
+    text-shadow: 2px 2px 0px #552200,
+        0 0 15px rgba(255, 140, 0, 0.4);
+}
+
+/* Optional: Underline animation on hover */
+.brand-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 3px;
+    background: #ff5722;
+    transition: width .3s;
+    border-radius: 50%;
+    /* Rough edges ke liye */
+}
+
+.brand-link:hover::after {
+    width: 100%;
+}
+
+@keyframes continuousScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* for pause coode */
+/* .brand-slider-container:hover .brand-track {
+    animation-play-state: paused;
+} */

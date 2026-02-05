@@ -1,0 +1,113 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5 text-center py-5">
+    <div class="mb-4">
+        <div class="success-animation">
+            <div class="check-icon-green shadow-lg">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="confetti-dot dot-1"></div>
+            <div class="confetti-dot dot-2"></div>
+            <div class="confetti-dot dot-3"></div>
+        </div>
+    </div>
+
+    <h1 class="fw-bold display-5">Order <span class="text-orange">Confirmed!</span></h1>
+    <p class="text-muted fs-5 mb-5">Bhai, tera order humein mil gaya hai. Taiyaar raho!</p>
+    
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 col-lg-5">
+            <div class="card order-success-card border-0 shadow-lg rounded-4 p-4 text-start">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold m-0"><i class="fas fa-receipt text-orange me-2"></i>Order Summary</h5>
+                    <span class="badge bg-orange-light text-orange rounded-pill px-3">Paid</span>
+                </div>
+                
+                <div class="order-details-grid">
+                    <div class="detail-item mb-2">
+                        <span class="text-muted small d-block">Order ID</span>
+                        <span class="fw-bold text-dark">#<span class="text-orange">{{ user_order_no|default:order.id }}</span></span>
+                    </div>
+                    <div class="detail-item mb-2">
+                        <span class="text-muted small d-block">Expected Delivery</span>
+                        <span class="fw-bold text-dark">3-5 Business Days</span>
+                    </div>
+                    <div class="detail-item mb-4">
+                        <span class="text-muted small d-block">Total Paid</span>
+                        <span class="h4 fw-bold text-orange">₹{{ order.total_amount|default:"0.00" }}</span>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-3 mt-2">
+                    <a href="{% url 'home' %}" class="btn btn-premium-action rounded-pill py-3 fw-bold">
+                        CONTINUE SHOPPING <i class="fas fa-shopping-bag ms-2"></i>
+                    </a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-premium-secondary rounded-pill py-2 fw-bold">
+                        View Order History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ✅ Green Tik Icon */
+    .check-icon-green {
+        width: 100px; height: 100px;
+        background: #28a745 !important; /* Pure Green Success */
+        color: white;
+        font-size: 50px; display: flex;
+        align-items: center; justify-content: center;
+        border-radius: 50%; margin: 0 auto;
+        animation: pop-bounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes pop-bounce {
+        0% { transform: scale(0); }
+        70% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    /* Orange Theme Settings */
+    .text-orange { color: #ff5722 !important; }
+    .bg-orange-light { background-color: rgba(255, 87, 34, 0.1); }
+    .order-success-card { border-top: 5px solid #ff5722 !important; }
+
+    /* Buttons Logic (Normal -> Full Orange Hover) */
+    .btn-premium-action, .btn-premium-secondary {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-premium-action { background-color: #222 !important; color: white !important; border: none; }
+    .btn-premium-secondary { background-color: transparent !important; color: #222 !important; border: 2px solid #222 !important; }
+
+    .btn-premium-action:hover, .btn-premium-secondary:hover {
+        background-color: #ff5722 !important;
+        border-color: #ff5722 !important;
+        color: white !important;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 87, 34, 0.4) !important;
+    }
+
+    /* Confetti Animation */
+    .success-animation { position: relative; display: inline-block; }
+    .confetti-dot {
+        position: absolute; width: 8px; height: 8px;
+        background: #ff8c00; border-radius: 50%;
+        animation: confetti-fly 1s forwards; opacity: 0;
+    }
+    .dot-1 { top: 0; left: -20px; animation-delay: 0.4s; }
+    .dot-2 { top: -20px; right: -10px; background: #000; animation-delay: 0.5s; }
+    .dot-3 { bottom: 10px; right: -25px; animation-delay: 0.6s; }
+
+    @keyframes confetti-fly {
+        0% { transform: translate(0, 0); opacity: 1; }
+        100% { transform: translate(-30px, -40px); opacity: 0; }
+    }
+    .order-success-card { 
+        border-top: 5px solid #ff5722 !important; 
+        background: #ffffff !important;
+    }
+</style>
+{% endblock %}

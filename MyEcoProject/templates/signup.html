@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/LS_FP.css' %}">
+
+<div class="auth-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-11 col-xl-10 mt-4 mb-4">
+                
+                <div class="card luxury-card shadow-lg">
+                    <div class="row g-0 flex-row-reverse">
+                        
+                        <div class="col-md-5 visual-side d-none d-md-flex flex-column justify-content-between">
+                            <div>
+                                <h1 class="fw-bold tracking-tight">MY<span class="opacity-75">ECO</span></h1>
+                                <p class="small opacity-75 text-uppercase letter-spacing-2">Begin Your Journey</p>
+                            </div>
+                            
+                            <div>
+                                <h2 class="display-6 fw-light text-white">Create Your <br><strong>Legacy.</strong></h2>
+                                <p class="mt-3 opacity-75 small">Join our exclusive community of eco-conscious members and get premium access to all drops.</p>
+                            </div>
+                            
+                            <div class="small opacity-50">
+                                Step 01 / New Membership
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 bg-white form-side-padding">
+                            <div class="p-lg-4">
+                                <div class="mb-5">
+                                    <h4 class="fw-bold mb-1">NEW REGISTRATION</h4>
+                                    <p class="text-muted small">Please fill in your details to create an account.</p>
+                                </div>
+
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        <div class="alert alert-info border-0 bg-light text-orange small py-2 rounded-3">
+                                            {{ message }}
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <div class="mb-4">
+                                        <label class="small fw-bold text-muted letter-spacing-1">FULL NAME</label>
+                                        <input type="text" name="name" class="form-control luxury-input" placeholder="e.g. Jignesh Patel" required>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="small fw-bold text-muted letter-spacing-1">EMAIL ADDRESS</label>
+                                        <input type="email" name="email" class="form-control luxury-input" placeholder="name@luxury.com" required>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <label class="small fw-bold text-muted letter-spacing-1">PASSWORD</label>
+                                            <input type="password" name="password" class="form-control luxury-input" placeholder="••••••••" required>
+                                        </div>
+                                        <div class="col-md-6 mb-4">
+                                            <label class="small fw-bold text-muted letter-spacing-1">CONFIRM</label>
+                                            <input type="password" name="c_password" class="form-control luxury-input" placeholder="••••••••" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid mb-4 mt-2">
+                                        <button type="submit" class="btn-luxury">Join The Club</button>
+                                    </div>
+
+                                    <div class="text-center mt-4">
+                                        <p class="small text-muted">Already a member? 
+                                            <a href="{% url 'login' %}" class="text-orange fw-bold text-decoration-none border-bottom border-orange">Sign In Instead</a>
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div> </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="position-relative">
+                <div class="progress custom-progress-bg" style="height: 2px;">
+                    <div class="progress-bar bg-orange" role="progressbar" style="width: 100%;"></div>
+                </div>
+                <div class="d-flex justify-content-between position-absolute top-0 start-0 w-100 translate-middle-y">
+                    <div class="text-center">
+                        <div class="bg-orange text-white rounded-circle d-flex align-items-center justify-content-center shadow step-dot">
+                            <i class="fas fa-check small"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-orange text-white rounded-circle d-flex align-items-center justify-content-center shadow step-dot">
+                            <i class="fas fa-check small"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-orange text-white rounded-circle d-flex align-items-center justify-content-center shadow step-dot">3</div>
+                        <small class="fw-bold d-block mt-2 text-dark">Payment</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="bg-dark p-4 text-center">
+                    <h5 class="text-white-50 mb-1">Amount to Pay</h5>
+                    <h2 class="text-orange fw-bold mb-0">₹{{ total_amount }}</h2>
+                </div>
+                
+                <div class="card-body p-4 p-md-5">
+                    <form action="{% url 'payment_view' order_id %}" method="POST">
+                        {% csrf_token %}
+                        <h5 class="fw-bold mb-4">Select Payment Method</h5>
+                        
+                        <div class="payment-options d-grid gap-3">
+                            <label class="payment-item d-flex align-items-center rounded-4 p-3 shadow-sm">
+                                <input type="radio" name="pay_method" value="upi" class="form-check-input custom-orange-radio me-3" checked>
+                                <div class="d-flex align-items-center w-100">
+                                    <i class="fas fa-mobile-alt text-orange fa-lg me-3"></i>
+                                    <div>
+                                        <span class="d-block fw-bold">UPI Payments</span>
+                                        <small class="text-muted">Google Pay, PhonePe, Paytm</small>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="payment-item d-flex align-items-center rounded-4 p-3 shadow-sm">
+                                <input type="radio" name="pay_method" value="card" class="form-check-input custom-orange-radio me-3">
+                                <div class="d-flex align-items-center w-100">
+                                    <i class="fas fa-credit-card text-orange fa-lg me-3"></i>
+                                    <div>
+                                        <span class="d-block fw-bold">Debit / Credit Card</span>
+                                        <small class="text-muted">Visa, Mastercard, RuPay</small>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="payment-item d-flex align-items-center rounded-4 p-3 shadow-sm">
+                                <input type="radio" name="pay_method" value="cod" class="form-check-input custom-orange-radio me-3">
+                                <div class="d-flex align-items-center w-100">
+                                    <i class="fas fa-hand-holding-usd text-orange fa-lg me-3"></i>
+                                    <div>
+                                        <span class="d-block fw-bold">Cash on Delivery</span>
+                                        <small class="text-muted">Pay on delivery</small>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-orange-fire w-100 mt-5">
+                            PLACE ORDER NOW <i class="fas fa-check-double ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <p class="text-center text-muted small mt-4">
+                <i class="fas fa-lock me-2"></i> Your payment information is encrypted and secure.
+            </p>
+        </div>
+    </div>
+</div>
+<style>
+/* --- 1. Progress Bar Fix (100% Orange) --- */
+.custom-progress-bg { background-color: #e9ecef !important; }
+.bg-orange { background-color: #ff5722 !important; }
+.text-orange { color: #ff5722 !important; }
+.step-dot { width: 30px; height: 30px; z-index: 2; }
+
+/* --- 2. Payment Item Styling --- */
+.payment-item {
+    cursor: pointer;
+    border: 2px solid #f1f1f1 !important;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.payment-item:hover {
+    border-color: #ff5722 !important;
+    background: rgba(255, 87, 34, 0.02);
+}
+
+/* 🔥 Selection Logic: Highlight Orange --- */
+.payment-item:has(input:checked) {
+    border-color: #ff5722 !important;
+    background: rgba(255, 87, 34, 0.05) !important;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.15) !important;
+}
+
+/* Radio Button Styling */
+.custom-orange-radio:checked {
+    background-color: #ff5722 !important;
+    border-color: #ff5722 !important;
+}
+
+/* --- 3. Final Button: Fire Look --- */
+.btn-orange-fire {
+    background: #ff5722 !important;
+    color: white !important;
+    border-radius: 50px !important;
+    padding: 16px !important;
+    font-weight: 800 !important;
+    border: none !important;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3) !important;
+}
+
+.btn-orange-fire:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 87, 34, 0.4) !important;
+    background: #e64a19 !important;
+}
+</style>
+{% endblock %}

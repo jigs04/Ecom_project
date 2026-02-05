@@ -1,0 +1,159 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">My <span style="color: #ff5722;">Wishlist ❤️</span></h2>
+        <span class="badge rounded-pill bg-dark px-3 py-2">{{ wishlist_items|length }} Items</span>
+    </div>
+
+    {% if wishlist_items %}
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for item in wishlist_items %}
+        <div class="col">
+            <div class="card h-100 wishlist-card shadow-sm overflow-hidden">    
+                <a href="{% url 'remove_from_wishlist' item.id %}" class="remove-btn" title="Remove from Wishlist">
+                    <i class="fas fa-times"></i>
+                </a>
+
+                <div class="p-3 bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <img src="{{ item.product.image.url }}" class="img-fluid" style="max-height: 100%; object-fit: contain;">
+                </div>
+
+                    <div class="card-body text-center">
+                        <h6 class="fw-bold mb-1">{{ item.product.name }}</h6>
+                        <p class="text-muted small mb-2">{{ item.product.category.name }}</p>
+                        
+                        <h5 class="wishlist-price mb-3">₹{{ item.product.price }}</h5>
+                        
+                    <div class="mt-2">
+                        <a href="{% url 'add_to_cart' item.product.id %}" class="btn btn-move-cart w-100 fw-bold">
+                            <i class="fas fa-shopping-cart me-2"></i> Move to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <i class="far fa-heart fa-5x text-muted" style="opacity: 0.3;"></i>
+        </div>
+        <h3 class="fw-bold">Your wishlist is empty!</h3>
+        <p class="text-muted">Save items you love here to find them easily later.</p>
+        <a href="{% url 'shop' %}" class="btn btn-orange-hover px-5 py-3 rounded-pill fw-bold text-white mt-3" style="background-color: #ff5722;">
+            Go Shopping
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* --- Wishlist Premium Card Styling --- */
+.wishlist-card {
+    transition: all 0.3s ease-in-out;
+    border: 2px solid transparent !important; /* Default border invisible rakho */
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+}
+
+/* 1. Border Hover Effect: Orange border chamkegi */
+.wishlist-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff5722 !important; 
+    box-shadow: 0 15px 35px rgba(255, 87, 34, 0.15) !important;
+}
+
+    /* 2. Cancel (Remove) Button styling */
+    /* 1. Default State: Button ko chhupa do */
+    .remove-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #f8f9fa;
+        color: #333;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        z-index: 10;
+        border: 1px solid #eee;
+        
+        /* 🔴 Magic yahan hai: Shuruat mein invisible */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px); /* Thoda upar se niche aane wala effect */
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* 2. HOVER State: Jab card par mouse jaye tab icon dikhe */
+    .wishlist-card:hover .remove-btn {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0); /* Apni sahi jagah par aa jayega */
+    }
+
+    /* 3. Button ke andar ka hover (Red color) */
+    .remove-btn:hover {
+        background: #ff4444 !important;
+        color: white !important;
+        transform: scale(1.1) rotate(90deg) !important; /* Thoda zoom aur rotate */
+    }
+
+    /* Price Orange */
+    .wishlist-price {
+        color: #ff5722 !important;
+        font-weight: 800;
+    }
+    /* Cancel Button Hover: Danger red/orange color */
+    .remove-btn:hover {
+        background: #ff4444 !important;
+        color: white !important;
+        transform: rotate(90deg); /* Chota sa cool animation */
+    }
+
+/* 3. Orange Button Styling */
+.btn-wishlist-orange {
+    background-color: #ff5722 !important;
+    color: white !important;
+    border: none !important;
+    transition: all 0.3s ease;
+}
+
+.btn-wishlist-orange:hover {
+    background-color: #e64a19 !important; /* Thoda dark orange hover par */
+    box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+}
+/* Price ko orange karne ke liye */
+.wishlist-price {
+    color: #ff5722 !important; /* Tera signature orange color */
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+/* Move to Cart button ko dark black hi rehne dete hain 
+   ya agar orange chahiye toh picli wali class use karna */
+.btn-move-cart {
+    background-color: #1a1d23 !important;
+    color: white !important;
+    border-radius: 50px !important;
+    padding: 10px 0;
+    transition: 0.3s;
+}
+
+.btn-move-cart:hover {
+    background-color: #ff5722 !important; /* Hover par orange */
+    border-color: #ff5722 !important;
+}
+</style>
+
+{% endblock %}

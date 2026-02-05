@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                <img src="{{ product.image.url }}" class="img-fluid w-100" style="object-fit: cover; max-height: 600px;" alt="{{ product.name }}">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+            <h3 class="text-orange fw-bold mb-4">₹{{ product.price }}</h3>
+            <hr>
+            <h5 class="fw-bold mt-4">Product Description:</h5>
+            <p class="text-muted lh-lg">{{ product.description }}</p>
+            
+            <div class="d-grid gap-3 mt-5">
+                <a href="{% url 'add_to_cart' product.id %}" class="btn btn-cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    Add to Shopping Cart
+                </a>
+
+                <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-wishlist-minimal">
+                    Wishlist ❤️
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5 bg-light mt-5">
+    <div class="container">
+        <h3 class="fw-bold mb-4">You Might Also <span class="text-orange">Like</span></h3>
+        <div class="row g-4">
+            {% for sim_prod in similar_products %}
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm p-2 rounded-4 h-100">
+                    {% if sim_prod.slug %}
+                    <a href="{% url 'product_detail' sim_prod.slug %}" class="text-decoration-none text-dark">
+                        <img src="{{ sim_prod.image.url }}" class="card-img-top rounded-4" style="height: 180px; object-fit: cover;" alt="{{ sim_prod.name }}">
+                        <div class="card-body p-2">
+                            <h6 class="fw-bold mb-1 text-truncate">{{ sim_prod.name }}</h6>
+                            <span class="text-orange fw-bold">₹{{ sim_prod.price }}</span>
+                        </div>
+                    </a>
+                    {% else %}
+                    <div class="text-decoration-none text-dark opacity-75">
+                        <img src="{{ sim_prod.image.url }}" class="card-img-top rounded-4" style="height: 180px; object-fit: cover;">
+                        <div class="card-body p-2">
+                            <h6 class="fw-bold mb-1 text-truncate">{{ sim_prod.name }}</h6>
+                            <small class="text-danger">Slug Missing in Admin</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">No similar products found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+    <style>
+/* Utility class for orange text (Price etc.) */
+.text-orange { 
+    color: #ff5722 !important; 
+}
+
+/* 1. Main Button: Add to Shopping Cart (Black -> Hover: Orange) */
+.btn-cart-toggle {
+    background-color: #1a1d23 !important; /* Normal: Dark Black */
+    color: white !important;
+    border-radius: 50px !important;
+    padding: 12px 30px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.4s ease;
+}
+
+.btn-cart-toggle:hover {
+    background-color: #ff5722 !important; /* Hover: Premium Orange */
+    box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+/* 2. Secondary Button: Wishlist (Normal Border -> Hover: Solid Orange) */
+.btn-wishlist-minimal {
+    background-color: transparent !important;
+    color: #333 !important; /* Normal dark text */
+    border: 2px solid #333 !important; /* Normal dark border */
+    border-radius: 50px !important;
+    padding: 12px 30px !important;
+    font-weight: 700 !important;
+    transition: all 0.4s ease-in-out !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-wishlist-minimal:hover {
+    background-color: #ff5722 !important; /* Hover: Orange Background */
+    border-color: #ff5722 !important;     /* Hover: Orange Border */
+    color: #ffffff !important;           /* Hover: White Text */
+    box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3) !important;
+    transform: translateY(-3px);
+}
+</style>
+{% endblock %}

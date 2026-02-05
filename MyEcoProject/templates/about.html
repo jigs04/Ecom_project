@@ -1,0 +1,170 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+    
+    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <header class="about-hero">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Our Story</h1>
+            <p class="lead">Building the future of online shopping, one delivery at a time.</p>
+        </div>
+    </header>
+    
+    <section class="py-5">
+        <div class="container my-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4">
+                    <div class="img-frame">
+                        <img src="{% static 'img/office_1.jpg' %}" class="img-fluid rounded shadow" alt="Warehouse">
+                        <img src="{% static 'img/office_2.jpg' %}" class="img-fluid rounded shadow" alt="Warehouse">
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <h6 class="text-orange fw-bold">WHO WE ARE</h6>
+                    <h2 class="fw-bold mb-3">Quality should be accessible to everyone</h2>
+                    <p class="text-muted">Hamari shuruaat ek mission se hui thi—Bharat ke har kone mein premium quality products pahunchana. Hum sirf ek marketplace nahi, ek trusted partner hain jo aapki zaruraton ko samajhta hai.</p>
+                    <p class="text-muted">Har product hamare warehouse se nikalne se pehle sakht quality check se guzarta hai. Trust, Speed, aur Customer Satisfaction hamari DNA mein hai.</p>
+                    <button class="btn bg-orange text-white px-4 mt-2">Explore Our Shop</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats-bar text-center">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h2 class="fw-bold text-orange">50K+</h2>
+                    <p class="mb-0">Happy Customers</p>
+                </div>
+                <div class="col-md-4">
+                    <h2 class="fw-bold text-orange">100+</h2>
+                    <p class="mb-0">Premium Brands</p>
+                </div>
+                <div class="col-md-4">
+                    <h2 class="fw-bold text-orange">24/7</h2>
+                    <p class="mb-0">Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-5 bg-light text-center">
+        <div class="container my-5">
+            <h2 class="fw-bold">What Defines Us</h2>
+            <div class="orange-line mb-5"></div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-truck fa-3x text-orange mb-3"></i>
+                        <h5>Fast Delivery</h5>
+                        <p class="text-muted small">Pan-India fast shipping. Aapka order, aapki dehleej tak sabse tez.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-award fa-3x text-orange mb-3"></i>
+                        <h5>Premium Brands</h5>
+                        <p class="text-muted small">Sirf 100% authentic products. Quality par koi samjhauta nahi.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-undo-alt fa-3x text-orange mb-3"></i>
+                        <h5>Easy Returns</h5>
+                        <p class="text-muted small">Agar pasand na aaye, toh 7 dinon ke andar asaan return policy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> {% endcomment %}
+
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<section class="about-container">
+    <div class="container">
+        <div class="about-wrapper">
+            
+            <div class="about-visuals">
+                <div class="main-frame">
+                    <img src="{% static 'img/office_1.jpg' %}" alt="Main Brand">
+                </div>
+                <div class="overlay-frame">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400" alt="Detail">
+                </div>
+                <div class="floating-card shadow">
+                    <h3 class="text-orange m-0">100%</h3>
+                    <p class="small m-0 text-dark">Original</p>
+                </div>
+                <div class="abstract-shape"></div>
+            </div>
+
+            <div class="about-content">
+                <h4 class="category-label">PREMIUM EXPERIENCE</h4>
+                <h1 class="main-title">Crafting <span class="text-orange">Style</span> For Your Lifestyle.</h1>
+                
+                <p class="description">
+                    Jigs Ezo sirf ek store nahi, ek vishwas hai. Hum duniya bhar se behtareen designs aur quality products chun kar late hain, taaki aapka har din thoda aur aesthetic ban sake.
+                </p>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-num counter" data-target="{{ items_sold }}">0</span>
+                        <span class="stat-text">Happy Clients</span>
+                    </div>
+                    <div class="stat-item border-start ps-4">
+                        <span class="stat-num counter" data-target="{{ brands_count }}">0</span>
+                        <span class="stat-text">Global Partners</span>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button class="btn-main">Shop Now <i class="fas fa-shopping-bag ms-2"></i></button>
+                    <div class="video-link" data-bs-toggle="modal" data-bs-target="#processModal">
+                        <div class="play-circle"><i class="fas fa-play"></i></div>
+                        <span>Our Journey</span>
+                        <div class="modal fade" id="processModal" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content rounded-4 border-0 shadow-lg">
+                                    <div class="modal-body p-5 text-center">
+                                        <h3 class="fw-bold mb-3" style="color: #1a1a1a;">
+                                            Our <span class="text-orange-span" style="color: #ff5722 !important;">Eco-Journey</span>
+                                        </h3>
+                                        <p class="text-muted mb-4">We don’t just sell products; we cultivate a sustainable lifestyle rooted in quality and care.</p>
+                                        
+                                        <div class="text-start mb-4">
+                                            <div class="p-3 mb-3" style="border-left: 4px solid #ff5722; background: #fffaf8; border-radius: 0 12px 12px 0;">
+                                                🌱 <b style="color: #1a1a1a;">Ethical Sourcing:</b> We partner exclusively with eco-certified vendors to ensure 100% sustainable materials and original designs.
+                                            </div>
+                                            
+                                            <div class="p-3 mb-3" style="border-left: 4px solid #ff5722; background: #fffaf8; border-radius: 0 12px 12px 0;">
+                                                🔍 <b style="color: #1a1a1a;">Artisanal Quality:</b> Every product undergoes a rigorous 5-layer quality inspection to guarantee lasting durability and authenticity.
+                                            </div>
+                                            
+                                            <div class="p-3 mb-3" style="border-left: 4px solid #ff5722; background: #fffaf8; border-radius: 0 12px 12px 0;">
+                                                🌍 <b style="color: #1a1a1a;">Carbon-Neutral Shipping:</b> Your order arrives in 100% recyclable, plastic-free packaging. Minimal footprint, maximum satisfaction.
+                                            </div>
+                                        </div>
+
+                                        <button type="button" class="btn-main w-100 py-3" data-bs-dismiss="modal" style="background: #1a1a1a; color: #fff; border-radius: 12px; font-weight: 700; letter-spacing: 1px;">
+                                            JOIN THE MOVEMENT
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script src="{% static 'js/about_counter.js' %}"></script>
+
+{% endblock %}

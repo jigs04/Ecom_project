@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="position-relative">
+                <div class="progress custom-progress-bg" style="height: 2px;">
+                    <div class="progress-bar bg-orange" role="progressbar" style="width: 50%;"></div>
+                </div>
+                <div class="d-flex justify-content-between position-absolute top-0 start-0 w-100 translate-middle-y">
+                    <div class="text-center">
+                        <div class="bg-orange text-white rounded-circle d-flex align-items-center justify-content-center shadow step-dot">
+                            <i class="fas fa-check small"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-orange text-white rounded-circle d-flex align-items-center justify-content-center shadow step-dot">2</div>
+                        <small class="fw-bold d-block mt-2 text-dark">Checkout</small>
+                    </div>
+                    <div class="text-center text-muted">
+                        <div class="bg-white border rounded-circle d-flex align-items-center justify-content-center step-dot">3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-5">
+        <div class="col-lg-7">
+            <div class="card border-orange-premium shadow-sm rounded-4 p-4 mb-4">
+                <h4 class="fw-bold mb-4"><i class="fas fa-truck me-2 text-orange"></i> Shipping Details</h4>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Full Name</label>
+                            <input type="text" name="full_name" class="form-control premium-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Phone Number</label>
+                            <input type="text" name="phone" class="form-control premium-input" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">Full Address</label>
+                            <textarea name="address" class="form-control premium-input-text" rows="3" placeholder="House No, Street, Landmark..." required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">City</label>
+                            <input type="text" name="city" class="form-control premium-input" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Pincode</label>
+                            <input type="text" name="pincode" class="form-control premium-input" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn checkout-btn-fire w-100 mt-4">
+                        CONTINUE TO PAYMENT <i class="fas fa-credit-card ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 p-4 summary-card-dark">
+                <h5 class="fw-bold mb-4 text-orange">Your Order</h5>
+                {% for item in cart_items %}
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <img src="{{ item.product.image.url }}" width="50" height="50" class="rounded border border-secondary me-3" style="object-fit: cover;">
+                        <div>
+                            <p class="mb-0 fw-bold small text-white">{{ item.product.name }}</p>
+                            <small class="text-muted">Qty: {{ item.quantity }}</small>
+                        </div>
+                    </div>
+                    <span class="fw-bold text-white">₹{{ item.total_price }}</span>
+                </div>
+                {% endfor %}
+                <hr class="border-secondary">
+                <div class="d-flex justify-content-between h5 fw-bold mt-3">
+                    <span class="text-white">Total Amount</span>
+                    <span class="text-orange">₹{{ total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+/* --- 1. Progress Bar Fix (No Blue!) --- */
+.custom-progress-bg { background-color: #e9ecef !important; }
+.bg-orange { background-color: #ff5722 !important; }
+.text-orange { color: #ff5722 !important; }
+
+.step-dot {
+    width: 30px; 
+    height: 30px;
+    z-index: 2;
+}
+
+/* --- 2. Input Focus: Direct Orange Border --- */
+.premium-input, .premium-input-text {
+    border: 1.5px solid #dee2e6 !important;
+    border-radius: 50px !important;
+    padding: 12px 20px !important;
+    transition: 0.3s ease;
+}
+
+.premium-input-text { border-radius: 15px !important; }
+
+.premium-input:focus, .premium-input-text:focus {
+    border-color: #ff5722 !important; /* Orange Border on Click */
+    box-shadow: 0 0 0 0.25rem rgba(255, 87, 34, 0.2) !important;
+    outline: none !important;
+}
+
+/* --- 3. Checkout Button: Fire Look --- */
+.checkout-btn-fire {
+    background: #ff5722 !important;
+    color: white !important;
+    border-radius: 50px !important;
+    padding: 15px !important;
+    font-weight: 800 !important;
+    border: none !important;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    letter-spacing: 1px;
+}
+
+.checkout-btn-fire:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 87, 34, 0.4) !important;
+    background: #e64a19 !important;
+}
+
+/* --- 4. Cards & Sidebar --- */
+.border-orange-premium {
+    border: 2px solid #ff5722 !important;
+}
+
+.summary-card-dark {
+    background: #1a1a1a !important;
+    color: white !important;
+}
+</style>
+{% endblock %}

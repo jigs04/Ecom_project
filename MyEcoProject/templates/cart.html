@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="position-relative">
+                <div class="progress" style="height: 2px;">
+                    <div class="progress-bar bg-orange" role="progressbar" style="width: 25%;"></div>
+                </div>
+                <div class="d-flex justify-content-between position-absolute top-0 start-0 w-100 translate-middle-y">
+                    <div class="text-center">
+                        <div class="bg-orange text-white rounded-circle d-flex align-items-center justify-content-center shadow" style="width: 30px; height: 30px;">1</div>
+                        <small class="fw-bold d-block mt-2">Cart</small>
+                    </div>
+                    <div class="text-center text-muted">
+                        <div class="bg-white border rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">2</div>
+                        <small class="d-block mt-2">Checkout</small>
+                    </div>
+                    <div class="text-center text-muted">
+                        <div class="bg-white border rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">3</div>
+                        <small class="d-block mt-2">Payment</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold m-0">Shopping <span class="text-orange">Bag</span></h3>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">{{ items|length }} Items</span>
+            </div>
+
+            {% for item in items %}
+<div class="card border-0 shadow-sm rounded-4 mb-4 cart-item-card overflow-hidden">
+    <div class="card-body p-0">
+        <div class="row g-0 align-items-center">
+            <div class="col-md-3 p-3 text-center bg-light">
+                <img src="{{ item.product.image.url }}" class="img-fluid rounded-3 shadow-sm" style="max-height: 120px; object-fit: contain;">
+            </div>
+            
+            <div class="col-md-9 bg-black text-white">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-7 p-4">
+                        <span class="badge bg-orange-light text-orange mb-2">{{ item.product.category.name }}</span>
+                        <h4 class="fw-bold mb-1 text-white">{{ item.product.name }}</h4>
+                        <p class="text-muted small mb-0">Unit Price: ₹{{ item.product.price }}</p>
+                    </div>
+                    <div class="col-md-5 p-4 border-start border-secondary">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <label class="small text-muted">Quantity</label>
+                            <div class="btn-group border border-secondary rounded-pill p-1 bg-dark shadow-sm">
+                                <a href="{% url 'update_cart' item.id 'decrement' %}" class="btn btn-sm btn-link text-white p-0 px-2 text-decoration-none">−</a>
+                                <span class="px-2 fw-bold">{{ item.quantity }}</span>
+                                <a href="{% url 'update_cart' item.id 'increment' %}" class="btn btn-sm btn-link text-white p-0 px-2 text-decoration-none">+</a>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="fw-bold m-0 text-orange">₹{{ item.total_price }}</h4>
+                            <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-outline-danger btn-sm border-0 rounded-circle">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-lg rounded-4 p-4 sticky-top checkout-summary" style="top: 100px; background: #1a1a1a; color: white;">
+                <h4 class="fw-bold mb-4">Summary</h4>
+                <div class="d-flex justify-content-between mb-3 opacity-75">
+                    <span>Items Total</span>
+                    <span>₹{{ total }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 opacity-75">
+                    <span>Delivery Charges</span>
+                    <span class="text-success">FREE</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 opacity-75">
+                    <span>Tax (GST 5%)</span>
+                    <span>₹0.00</span>
+                </div>
+                <hr class="my-4 border-secondary">
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="h5 fw-bold">Grand Total</span>
+                    <span class="h5 fw-bold text-orange">₹{{ total }}</span>
+                </div>
+
+                {% if items %}
+                    <a href="{% url 'checkout_view' %}" class="btn btn-orange w-100 rounded-pill py-3 fw-bold shadow-lg checkout-btn d-flex justify-content-center align-items-center">
+                        CHECKOUT NOW <i class="fas fa-chevron-right ms-2"></i>
+                    </a>
+                {% endif %}
+
+                <div class="mt-4 pt-3 border-top border-secondary">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <i class="fas fa-shield-alt text-orange"></i>
+                        <small class="opacity-75">100% Safe and Secure Payments</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Cart Item Card Base */
+    .cart-item-card {
+        transition: all 0.2s ease-in-out; /* Speed thodi fast rakhi hai for snappy feel */
+        border: 2px solid transparent !important; /* Shuru mein invisible */
+        border-radius: 15px;
+        background: #000;
+        overflow: hidden;
+    }
+
+    /* 🔥 Seedha Orange Border on Hover */
+    .cart-item-card:hover {
+        border-color: #ff8c00 !important; /* Direct Orange Border */
+        transform: translateY(-2px); /* Halka sa lift taaki pata chale select hua hai */
+        box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3) !important; /* Halka glow */
+    }
+
+    /* Optional: Right side divider ka color bhi orange ke sath match karne ke liye */
+    .cart-item-card:hover .border-start {
+        border-color: #ff8c00 !important;
+        transition: 0.2s;
+    }
+    /* --- 1. Cart Item Card: Hover Orange Logic --- */
+    .cart-item-card {
+        transition: all 0.3s ease-in-out !important;
+        border: 2px solid transparent !important; /* Shuru mein hidden border */
+        background: #000;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    /* 🔥 Seedha Orange Border aur Glow on Hover */
+    .cart-item-card:hover {
+        border-color: #ff5722 !important; /* Brand Orange Border */
+        transform: translateY(-5px); /* Halka lift up */
+        box-shadow: 0 10px 25px rgba(255, 87, 34, 0.3) !important; /* Premium Orange Glow */
+    }
+
+    /* --- 2. Checkout Button Animation --- */
+    .btn-orange {
+        background-color: #ff5722 !important;
+        color: white !important;
+        border: none !important;
+        transition: 0.3s;
+    }
+
+    .btn-orange:hover {
+        background-color: #e64a19 !important;
+        box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4) !important;
+        transform: scale(1.02);
+    }
+
+    /* --- 3. Quantity Controls Hover --- */
+    .btn-group .btn-link:hover {
+        color: #ff5722 !important; /* Numbers badalte waqt orange highlight */
+        transform: scale(1.2);
+    }
+
+    /* --- 4. Progress Bar Styling --- */
+    .bg-orange {
+        background-color: #ff5722 !important;
+    }
+    
+    .text-orange {
+        color: #ff5722 !important;
+    }
+</style>
+{% endblock %}

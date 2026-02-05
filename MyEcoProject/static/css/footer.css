@@ -1,0 +1,67 @@
+.footer {
+    background-color: #000;
+    border-top: 2px solid #ff5722;
+    color: #fff;
+}
+
+/* Newsletter Input Group Styling */
+.footer .input-group {
+    max-width: 320px;
+    /* Width ko thoda control kiya for better look */
+}
+
+.footer .form-control {
+    height: 35px;
+    /* Minor small height */
+    font-size: 0.85rem;
+    border-radius: 4px 0 0 4px !important;
+}
+
+/* Button size matched with input */
+.btn-orange {
+    background-color: #ff5722;
+    color: #fff;
+    border: none;
+    height: 35px;
+    /* Exact same as input */
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0 15px;
+    transition: 0.3s;
+    border-radius: 0 4px 4px 0 !important;
+}
+
+.btn-orange:hover {
+    background-color: #ff5722;
+    color: #fff;
+}
+
+/* Existing Link & Social Styles */
+.footer-link {
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+    line-height: 2;
+}
+
+.footer-link:hover {
+    color: #ff5722;
+    padding-left: 5px;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #ff5722;
+}
+
+.footer .form-control:focus {
+    background-color: #111;
+    color: white;
+    border-color: #ff5722;
+    box-shadow: none;
+}

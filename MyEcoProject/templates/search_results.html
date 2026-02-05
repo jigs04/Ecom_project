@@ -1,0 +1,125 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h3 class="mb-4">Search Results for <span class="text-orange">"{{ query }}"</span></h3>
+    <hr>
+    
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for product in results %}
+<div class="col">
+    <div class="card h-100 product-hover border-0 shadow-sm position-relative overflow-hidden">
+        
+        <div class="overlay-buttons">
+            <button class="btn btn-light btn-circle shadow-sm text-danger mb-2">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="btn btn-light btn-circle shadow-sm text-dark">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+
+        <div class="product-img-container">
+            <img src="{{ product.image.url }}" class="product-img-full" alt="{{ product.name }}">
+        </div>
+
+        <div class="card-body text-center pt-3">
+            <h5 class="fw-bold mb-1" style="text-transform: lowercase;">{{ product.name }}</h5>
+            <p class="text-muted small mb-2">{{ product.category.name }}</p>
+            <h4 class="text-orange fw-bold">₹{{ product.price }}</h4>
+        </div>
+
+        <div class="p-3 pt-0">
+            <button class="btn btn-dark w-100 rounded-pill py-2 fw-bold btn-add-cart">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+        {% empty %}
+        <div class="col-12 text-center my-5">
+            <h4 class="text-muted">Bhai, "{{ query }}" ke naam se kuch nahi mila! 😅</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<style>
+/* Theme Variables */
+:root {
+    --primary-orange: #ff5722;
+    --dark-orange: #e64a19;
+}
+
+/* Card Container Fix */
+.product-hover {
+    transition: all 0.3s ease;
+    border-radius: 20px !important; /* Premium rounded corners */
+    border: 2px solid transparent !important;
+}
+
+.product-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+    border-color: var(--primary-orange) !important; /* Border orange on hover */
+}
+
+/* Image Full Top Logic */
+.product-img-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #fdfdfd; /* Halka off-white background */
+}
+
+.product-img-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* image_feeac6 jaisa full view */
+    transition: none !important; /* Image hover par hilegi nahi */
+}
+
+/* Side Icons Animation */
+.overlay-buttons {
+    position: absolute;
+    top: 15px;
+    right: -60px; /* Shuru mein bahar */
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.product-hover:hover .overlay-buttons {
+    right: 15px; /* Side se andar aana */
+    opacity: 1;
+}
+
+/* Button Styling matching image_feeac6 */
+.btn-add-cart {
+    background-color: #1a1d23 !important; /* Dark grey-black */
+    color: white !important;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-add-cart:hover {
+    background-color: var(--primary-orange) !important; /* Hover par orange glow */
+    transform: scale(1.02);
+}
+
+.btn-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50% !important;
+    background: white !important;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.btn-circle:hover {
+    background-color: var(--primary-orange) !important;
+    color: white !important;
+}
+</style>
+{% endblock %}

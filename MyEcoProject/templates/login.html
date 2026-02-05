@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/LS_FP.css' %}">
+
+<div class="auth-bg">
+    <div class="container">
+        <div class="row justify-content-center mt-2 mb-2">
+            <div class="col-lg-11 col-xl-10">
+                
+                <div class="card luxury-card shadow-lg">
+                    <div class="row g-0">
+                        
+                        <div class="col-md-5 visual-side d-none d-md-flex flex-column justify-content-between">
+                            <div>
+                                <h1 class="fw-bold tracking-tight">MY<span class="opacity-75">ECO</span></h1>
+                                <p class="small opacity-75 text-uppercase letter-spacing-2">Premium Member Portal</p>
+                            </div>
+                            
+                            <div>
+                                <h2 class="display-6 fw-light text-white">Welcome <br><strong>Back.</strong></h2>
+                                <p class="mt-3 opacity-75 small">Sign in to access your personalized dashboard and exclusive eco-friendly collection.</p>
+                            </div>
+                            
+                            <div class="small opacity-50">
+                                &copy; 2026 Authentication System
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 bg-white form-side-padding">
+                            <div class="p-lg-4">
+                                <div class="mb-5">
+                                    <h4 class="fw-bold mb-1">MEMBER SIGN IN</h4>
+                                    <p class="text-muted small">Please enter your credentials to continue.</p>
+                                </div>
+
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        <div class="alert alert-warning border-0 bg-light text-orange small py-2 rounded-3">
+                                            {{ message }}
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <div class="mb-4">
+                                        <label class="small fw-bold text-muted letter-spacing-1">USERNAME</label>
+                                        <input type="text" name="username" class="form-control luxury-input" placeholder="Enter your ID" required>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="small fw-bold text-muted letter-spacing-1">PASSWORD</label>
+                                        <input type="password" name="password" class="form-control luxury-input" placeholder="••••••••" required>
+                                    </div>
+
+                                    <div class="text-end mb-4">
+                                        <a href="{% url 'forget_password' %}" class="small text-muted text-decoration-none">Forgot Password?</a>
+                                    </div>
+
+                                    <div class="d-grid mb-4">
+                                        <button type="submit" class="btn-luxury">Authenticate</button>
+                                    </div>
+
+                                    <div class="text-center mt-5">
+                                        <p class="small text-muted">Don't have an account? 
+                                            <a href="{% url 'signup' %}" class="text-orange fw-bold text-decoration-none border-bottom border-orange">Create Legacy</a>
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div> </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

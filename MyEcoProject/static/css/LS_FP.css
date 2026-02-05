@@ -1,0 +1,147 @@
+/* login.css - Forgot Password Luxury Edition */
+
+:root {
+    --brand-orange: #FF5722;
+    --brand-dark: #E64A19;
+    --brand-gradient: linear-gradient(135deg, #FF8A65 0%, #FF5722 100%);
+    --text-dark: #2d2d2d;
+    /* For visibility on white background */
+    --text-muted: #757575;
+}
+
+/* Page Wrapper */
+.auth-bg {
+    background: #fdfdfd;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Organic Round Card (Static - No Hover) */
+.luxury-card {
+    border: none !important;
+    background: #ffffff !important;
+    /* Expensive Round Shape: 80px corners */
+    border-radius: 80px 20px 80px 20px !important;
+    box-shadow: 0 40px 100px rgba(255, 87, 34, 0.12) !important;
+    overflow: hidden;
+    /* Smooth Entrance Animation */
+    animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Left Side: Orange Visual */
+.visual-side {
+    background: var(--brand-gradient) !important;
+    color: #ffffff !important;
+    padding: 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating Light Circle Effect */
+.visual-side::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(20px, 20px);
+    }
+}
+
+/* Right Side: Form Content (Visibility Fix) */
+.form-side-padding {
+    padding: 4rem !important;
+    background-color: #ffffff !important;
+}
+
+.form-side-padding h4 {
+    color: var(--text-dark) !important;
+    /* Dark text for visibility */
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+}
+
+.form-side-padding label {
+    color: var(--text-muted) !important;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Luxury Input Field */
+.luxury-input {
+    border: none !important;
+    border-bottom: 2px solid #eeeeee !important;
+    border-radius: 0 !important;
+    padding: 15px 5px !important;
+    background: transparent !important;
+    transition: 0.4s !important;
+    color: #000000 !important;
+    /* Writing text is Black */
+}
+
+.luxury-input:focus {
+    border-bottom-color: var(--brand-orange) !important;
+    box-shadow: none !important;
+    padding-left: 10px !important;
+}
+
+/* The Premium Button */
+.btn-luxury {
+    background: var(--brand-orange) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    transition: 0.4s !important;
+    box-shadow: 0 10px 20px rgba(255, 87, 34, 0.2) !important;
+    width: 100% !important;
+}
+
+.btn-luxury:hover {
+    background: var(--brand-dark) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 30px rgba(255, 87, 34, 0.4) !important;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .luxury-card {
+        border-radius: 40px !important;
+    }
+
+    .form-side-padding {
+        padding: 2.5rem 1.5rem !important;
+    }
+}

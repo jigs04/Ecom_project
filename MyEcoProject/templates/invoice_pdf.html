@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: a4 portrait; margin: 2cm; }
+        body { font-family: 'Helvetica'; color: #333; }
+        
+        /* 🔥 Logo Box with Full Border */
+        .logo-wrapper {
+            border: 2px solid #ff8c00; /* Full Orange Border */
+            padding: 10px;
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .invoice-header { margin-bottom: 30px; }
+        .info-table { width: 100%; margin-bottom: 30px; }
+        .items-table { width: 100%; border-collapse: collapse; }
+        .items-table th { background-color: #f8f9fa; border-bottom: 2px solid #ff8c00; padding: 12px; text-align: left; }
+        .items-table td { padding: 12px; border-bottom: 1px solid #eee; }
+        .total-section { text-align: right; margin-top: 30px; font-size: 20px; color: #ff8c00; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="invoice-header">
+        <table width="100%">
+            <tr>
+                <td width="50%">
+                    <div class="logo-wrapper">
+                        {% if logo_base64 %}
+                            <img src="data:image/png;base64,{{ logo_base64 }}" width="110">
+                        {% else %}
+                            <h2 style="color: #ff8c00; margin: 0;">MY SHOP</h2>
+                        {% endif %}
+                    </div>
+                </td>
+                <td width="50%" style="text-align: right;">
+                    <h1 style="color: #ff8c00; margin: 0; font-size: 32px;">INVOICE</h1>
+                    <p style="margin: 5px 0;">Order ID: #{{ order.id }}</p>
+                    <p style="margin: 0;">Date: {{ order.created_at|date:"d M Y" }}</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <hr style="border: 0.1px solid #eee; margin-bottom: 20px;">
+
+    <table class="info-table">
+        <tr>
+            <td width="60%">
+                <h4 style="color: #ff8c00; margin-bottom: 5px;">Billed To:</h4>
+                <strong>{{ order.full_name }}</strong><br>
+                {{ order.address }}<br>
+                {{ order.city }}, {{ order.pincode }}
+            </td>
+            <td width="40%" style="text-align: right; vertical-align: top;">
+                <h4 style="color: #ff8c00; margin-bottom: 5px;">Status:</h4>
+                <strong>{% if order.paid %}PAID{% else %}PENDING{% endif %}</strong>
+            </td>
+        </tr>
+    </table>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th style="text-align: center;">Price</th>
+                <th style="text-align: center;">Qty</th>
+                <th style="text-align: right;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td style="text-align: center;">Rs. {{ item.price }}</td>
+                <td style="text-align: center;">{{ item.quantity }}</td>
+                <td style="text-align: right;">Rs. {{ item.total_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        Grand Total: Rs. {{ order.total_amount }}
+    </div>
+</body>
+</html>

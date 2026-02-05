@@ -1,0 +1,305 @@
+/* --- 1. Global & Navbar Base --- */
+.custom-nav {
+    background-color: #000000 !important;
+    padding: 5px 0 !important;
+    border-bottom: 2px solid #ff5722;
+    /* Premium Orange Bottom Line */
+}
+
+.nav-link {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #fff !important;
+    padding: 5px 15px !important;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.active-link {
+    color: #ff5722 !important;
+    /* Brand Orange */
+}
+
+/* --- 2. Ultra-Slim Search Bar --- */
+.search-group-premium {
+    background: #fff;
+    border-radius: 50px;
+    overflow: hidden;
+    height: 34px;
+    border: 1px solid #ff5722;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.search-input-slim {
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 15px !important;
+    font-size: 13px !important;
+    flex-grow: 1;
+}
+
+.search-btn-slim {
+    background: #ff5722 !important;
+    border: none !important;
+    color: white !important;
+    height: 100%;
+    padding: 0 15px !important;
+}
+
+.search-group-premium:hover,
+.search-group-premium:focus-within {
+    box-shadow: 0 0 12px rgba(255, 87, 34, 0.4);
+}
+
+/* --- 3. Cart Button (Outlined to Solid) --- */
+.btn-cart-premium {
+    background-color: transparent !important;
+    color: #ff5722 !important;
+    border: 2px solid #ff5722 !important;
+    padding: 4px 15px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-cart-premium:hover {
+    background-color: #ff5722 !important;
+    color: #000 !important;
+    transform: translateY(-2px);
+}
+
+.cart-badge-black {
+    background-color: #000 !important;
+    color: #fff !important;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+
+.btn-cart-premium:hover .cart-badge-black {
+    background-color: #fff !important;
+    color: #000 !important;
+}
+
+/* --- 4. Profile & Signup --- */
+.profile-nav-img {
+    border: 2px solid transparent;
+    transition: 0.3s;
+    object-fit: cover;
+}
+
+/* Hover effect for Profile Section */
+a.d-flex:hover span {
+    color: #ff5722 !important;
+}
+
+a.d-flex:hover .profile-nav-img {
+    border-color: #ff5722 !important;
+    transform: scale(1.1);
+}
+
+/* --- 5. Banner/Carousel Fix --- */
+.banner-img {
+    height: 500px;
+    object-fit: cover;
+}
+
+/* --- 1. Global & Navbar --- */
+.custom-nav {
+    background-color: #000000 !important;
+    padding: 5px 0 !important;
+    border-bottom: 2px solid #ff5722;
+}
+
+/* Icons ke beech mein space */
+.nav-icon-gap {
+    gap: 20px;
+    /* Cart aur Profile ke beech ka gap yahan se set hoga */
+}
+
+/* --- 2. Active Link Logic (Click karne par orange rahega) --- */
+.nav-link {
+    font-size: 14px !important;
+    color: #fff !important;
+    padding: 5px 15px !important;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active-link {
+    color: #ff5722 !important;
+    font-weight: bold !important;
+}
+
+/* Active link ke niche ki line */
+.nav-link.active-link::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 2px;
+    background: #ff5722;
+    bottom: 0;
+    left: 20%;
+}
+
+/* --- 3. Cart Button (Outlined to Solid) --- */
+.btn-cart-premium {
+    background-color: transparent !important;
+    color: #ff5722 !important;
+    border: 2px solid #ff5722 !important;
+    padding: 4px 15px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease-in-out !important;
+}
+
+.btn-cart-premium:hover {
+    background-color: #ff5722 !important;
+    color: #000 !important;
+    transform: translateY(-2px);
+}
+
+.cart-badge-black {
+    background-color: #000 !important;
+    color: #fff !important;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 8px;
+}
+
+/* --- 4. Profile Hover --- */
+.profile-link:hover span {
+    color: #ff5722 !important;
+}
+
+.profile-link:hover .profile-nav-img {
+    border: 2px solid #ff5722 !important;
+    transform: scale(1.1);
+}
+
+/* --- 1. Navbar Base & Active Link --- */
+.custom-nav {
+    background-color: #000 !important;
+    padding: 5px 0 !important;
+    border-bottom: 2px solid #ff5722;
+}
+
+.nav-link {
+    font-size: 14px !important;
+    color: #fff !important;
+    padding: 5px 15px !important;
+    transition: 0.3s;
+    position: relative;
+    /* Line position ke liye */
+}
+
+/* Jab mouse jaye ya page active ho */
+.nav-link:hover,
+.nav-link.active-link {
+    color: #ff5722 !important;
+}
+
+/* Active link ke niche ki orange line */
+.nav-link.active-link::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 2px;
+    background: #ff5722;
+    bottom: -5px;
+    left: 20%;
+}
+
+/* --- 2. Spacing & Buttons --- */
+.nav-icon-gap {
+    gap: 25px;
+    /* Cart aur Profile ke beech badhiya space */
+}
+
+.btn-cart-premium {
+    background-color: transparent !important;
+    color: #ff5722 !important;
+    border: 2px solid #ff5722 !important;
+    padding: 4px 15px !important;
+    border-radius: 12px !important;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease-in-out;
+}
+
+.btn-cart-premium:hover {
+    background-color: #ff5722 !important;
+    color: #000 !important;
+}
+
+.cart-badge-black {
+    background: #000 !important;
+    color: #fff !important;
+    padding: 1px 7px;
+    border-radius: 6px;
+}
+
+/* --- 3. Profile Hover --- */
+.profile-link:hover span {
+    color: #ff5722 !important;
+}
+
+.profile-link .profile-nav-img {
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.profile-link:hover .profile-nav-img {
+    border-color: #ff5722 !important;
+    transform: scale(1.05);
+}
+
+/* --- Login Button (Minimalist) --- */
+.btn-login-theme {
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    transition: 0.3s all ease;
+    border: 1px solid transparent;
+}
+
+.btn-login-theme:hover {
+    color: #ff5722;
+    /* Becomes Orange on hover */
+    border-color: #ff5722;
+}
+
+/* --- Signup Button (Solid Orange) --- */
+.btn-signup-theme {
+    background-color: #ff5722 !important;
+    color: #fff !important;
+    padding: 8px 25px;
+    border-radius: 45px;
+    border: 1px solid #ff5722;
+    transition: 0.3s all ease;
+}
+
+.btn-signup-theme:hover {
+    background-color: #e64a19 !important;
+    /* Darker Orange */
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Navbar sticky hone par shadow ke liye */
+.custom-nav {
+    background-color: #1a1e21;
+    /* Navbar Background */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,309 @@
+:root {
+    --orange: #ff5722;
+    --dark: #1a1a1a;
+    --glass: rgba(255, 255, 255, 0.8);
+    --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #fcfcfc;
+}
+
+/* --- Base Utility & Selection --- */
+.text-orange {
+    color: var(--orange) !important;
+}
+
+.bg-orange {
+    background-color: var(--orange) !important;
+}
+
+
+/* --- About Section Layout --- */
+.about-container {
+    padding: 100px 0;
+}
+
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* --- Visuals & Image Frames --- */
+.about-visuals {
+    position: relative;
+    height: 550px;
+}
+
+.main-frame {
+    position: relative;
+    display: inline-block;
+}
+
+.main-frame img {
+    width: 85%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 40px;
+    box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+/* Orange Corner Borders */
+.main-frame::after,
+.main-frame::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    z-index: -1;
+    transition: var(--transition);
+}
+
+.main-frame::after {
+    top: -15px;
+    right: 5%;
+    border-top: 5px solid var(--orange);
+    border-right: 5px solid var(--orange);
+    border-radius: 0 40px 0 0;
+}
+
+.main-frame::before {
+    bottom: -15px;
+    left: -15px;
+    border-bottom: 5px solid var(--orange);
+    border-left: 5px solid var(--orange);
+    border-radius: 0 0 0 40px;
+}
+
+.overlay-frame {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 250px;
+    height: 250px;
+    border: 5px solid var(--orange) !important;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    z-index: 3;
+    transition: var(--transition);
+}
+
+.overlay-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Visual Hovers */
+.about-visuals:hover .main-frame img {
+    transform: scale(1.03);
+}
+
+.about-visuals:hover .main-frame::after {
+    transform: translate(10px, -10px);
+}
+
+.about-visuals:hover .main-frame::before {
+    transform: translate(-10px, 10px);
+}
+
+.about-visuals:hover .overlay-frame {
+    transform: scale(1.05) translate(-5px, -5px);
+}
+
+/* --- Content Styling --- */
+.category-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 30px;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* Floating Card Animation */
+.floating-card {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 4;
+    text-align: center;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Stats Row */
+.stats-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.stat-num {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.stat-text {
+    font-size: 13px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Buttons & Interactive --- */
+.action-area {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Main Button */
+.btn-main {
+    background-color: var(--dark) !important;
+    color: #fff !important;
+    padding: 18px 45px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-main:hover {
+    background-color: var(--orange) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+}
+
+/* Our Process/Journey Button */
+.video-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 8px 25px 8px 10px;
+    border: 2px solid var(--orange);
+    border-radius: 50px;
+    background: transparent;
+    transition: var(--transition);
+}
+
+.video-link:hover {
+    background-color: var(--orange);
+    box-shadow: 0 8px 20px rgba(255, 87, 34, 0.25);
+}
+
+.video-link span {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--dark);
+    transition: 0.3s;
+}
+
+.video-link:hover span {
+    color: #fff;
+}
+
+/* Eco-Journey Specific Orange Text (Wont turn white on hover) */
+.video-link span.text-orange-span,
+.video-link:hover span.text-orange-span {
+    color: var(--orange) !important;
+}
+
+/* Play Circle */
+.play-circle {
+    width: 40px;
+    height: 40px;
+    background-color: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: var(--transition);
+}
+
+.video-link:hover .play-circle {
+    background-color: #fff;
+    color: var(--orange);
+}
+
+.play-circle i {
+    font-size: 0.7rem;
+    margin-left: 2px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-visuals {
+        height: 400px;
+        margin-bottom: 50px;
+    }
+
+    .main-frame img {
+        width: 100%;
+    }
+
+    .stats-row,
+    .action-area {
+        justify-content: center;
+    }
+}
+
+.stat-num {
+    display: inline-flex;
+    overflow: hidden;
+    /* Bahar ka content chhupa dega */
+    height: 1.2em;
+    /* Ek time pe ek hi number dikhega */
+    line-height: 1.2em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-num span {
+    display: inline-block;
+    transition: transform 2.5s cubic-bezier(0.12, 0, 0.39, 0);
+    /* Lucky draw feel */
+}

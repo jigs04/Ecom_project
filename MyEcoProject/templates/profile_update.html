@@ -1,0 +1,169 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Premium Theme Integration */
+    .bg-orange-gradient {
+        background: linear-gradient(135deg, #ff8c00 0%, #ff5722 100%);
+    }
+
+    .text-orange { color: #ff5722 !important; }
+
+    /* Luxury Card & Shadow */
+    .luxury-card-profile {
+        border-radius: 24px !important;
+        border: none;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+        background: #ffffff;
+    }
+
+    /* Interactive Inputs */
+    .luxury-input-profile {
+        border: none !important;
+        border-bottom: 2px solid #eee !important;
+        background-color: transparent !important;
+        padding: 12px 5px !important;
+        border-radius: 0 !important;
+        transition: all 0.3s ease;
+        box-shadow: none !important;
+    }
+
+    .luxury-input-profile:focus {
+        border-bottom-color: #ff5722 !important;
+        background-color: rgba(255, 87, 34, 0.02) !important;
+    }
+
+    /* Premium Button Hover Effects */
+    .btn-premium-orange {
+        background-color: #ff5722 !important;
+        color: white !important;
+        border: none;
+        padding: 12px 30px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+    }
+
+    .btn-premium-orange:hover {
+        background-color: #e64a19 !important;
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(255, 87, 34, 0.4);
+    }
+
+    /* File Input Styling */
+    input[type="file"]::file-selector-button {
+        background-color: #1a1e21;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 50px;
+        margin-right: 15px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        transition: 0.3s;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+        background-color: #ff5722;
+    }
+
+    .profile-img-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .profile-img-overlay {
+        border: 4px solid #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    /* Back to Dashboard Interactive Hover */
+.btn-link.text-muted {
+    position: relative;
+    transition: all 0.3s ease !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-link.text-muted i {
+    transition: transform 0.3s ease; /* Arrow movement ke liye */
+}
+
+.btn-link.text-muted:hover {
+    color: #ff5722 !important; /* Theme orange color */
+    text-decoration: none !important;
+    transform: translateX(-5px); /* Pura button halka left move hoga */
+}
+
+.btn-link.text-muted:hover i {
+    transform: translateX(-3px); /* Sirf arrow thoda aur left jayega */
+}
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-8">
+            <div class="card luxury-card-profile overflow-hidden">
+                <div class="bg-orange-gradient p-5 text-center text-white">
+                    <h3 class="fw-bold mb-1">Edit Profile</h3>
+                    <p class="small opacity-75 mb-0 text-uppercase tracking-wider">Refine your premium identity</p>
+                </div>
+
+                <div class="card-body p-5">
+                    <form method="POST" enctype="multipart/form-data"> 
+                        {% csrf_token %}
+                        
+                        <div class="text-center mb-5">
+                            <div class="profile-img-container">
+                                {% if user.profile.profile_pic %}
+                                    <img src="{{ user.profile.profile_pic.url }}" class="rounded-circle profile-img-overlay" width="130" height="130" style="object-fit: cover;">
+                                {% else %}
+                                    <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=ff5722&color=fff" class="rounded-circle profile-img-overlay" width="130">
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted letter-spacing-1">FIRST NAME</label>
+                            <input type="text" name="first_name" class="form-control luxury-input-profile" 
+                                value="{{ user.first_name }}" placeholder="Your first name">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted letter-spacing-1">LAST NAME</label>
+                            <input type="text" name="last_name" class="form-control luxury-input-profile" 
+                                value="{{ user.last_name }}" placeholder="Your last name">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted letter-spacing-1">ADDRESS</label>
+                            <input type="text" name="address" class="form-control luxury-input-profile" 
+                                value="{{ user.address }}" placeholder="New Address">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted letter-spacing-1">PROFILE PICTURE</label>
+                            <input type="file" name="profile_pic" class="form-control luxury-input-profile">
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label small fw-bold text-muted letter-spacing-1">YOUR BIO</label>
+                            <textarea name="bio" class="form-control luxury-input-profile" rows="3" placeholder="Write something premium about yourself...">{{ user.profile.bio }}</textarea>
+                        </div>
+
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="btn btn-premium-orange rounded-pill">Update Identity</button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-link text-muted text-decoration-none small fw-bold">
+                                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
